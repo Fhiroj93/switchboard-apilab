@@ -26,6 +26,10 @@ export async function callThroughRelay(request: Prepared, stop: AbortSignal, onP
       cache: "no-store",
       signal: AbortSignal.any([stop, AbortSignal.timeout(WAIT_MS)]),
     });
+    // The firewall of the host stands in front of the relay and answers in plain text, not in our lines.
+    if (response.status === 429 && !response.headers.get("content-type")?.startsWith("application/x-ndjson")) {
+      return { failure: fromRelay("busy", host, "The relay takes 30 calls a minute from each visitor. Try again in a minute.") };
+    }
     if (!response.body) return { failure: fromRelay("", host, "") };
 
     const seen: { last?: Extract<RelayLine, { type: "answer" | "failed" }> } = {};

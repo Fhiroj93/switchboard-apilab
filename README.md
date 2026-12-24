@@ -53,7 +53,14 @@ Open http://localhost:3000. There are no keys and no settings.
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/Fhiroj93/switchboard-apilab)
 
-The limits of the relay are counted in the memory of each server. If many people use your copy, add a limit in the firewall of your host as well.
+The limits of the relay are counted in the memory of each server. If many people use your copy, add a limit in the firewall of your host as well. Vercel's free plan includes one such rule:
+
+```bash
+vercel firewall rules add "Relay limit per visitor" --condition '{"type":"path","op":"pre","value":"/api/relay"}' --action rate_limit --rate-limit-window 60 --rate-limit-requests 40 --yes
+vercel firewall publish
+```
+
+The number is a little higher than the 30 calls the relay itself allows, so most people see the relay's own message, which says how long to wait.
 
 ## Where things are
 

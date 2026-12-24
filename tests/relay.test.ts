@@ -185,6 +185,17 @@ describe("the page and the relay together", () => {
     expect(body).toMatch(/filename="cat\.txt"[\s\S]*12345/);
   });
 
+  test("a visitor stopped by the firewall or by the relay hears why", async () => {
+    const send = async (answer: Response) => {
+      vi.stubGlobal("fetch", async () => answer);
+      return (await callThroughRelay(ready(draftOf({ url: "https://a.b" })), new AbortController().signal, () => {})).failure;
+    };
+    // This is how Vercel's firewall answers.
+    expect(await send(new Response("Too Many Requests\n\nToo Many Requests\nbom1::x-1", { status: 429, headers: { "content-type": "text/plain; charset=utf-8" } }))).toMatchObject({ kind: "busy", message: expect.stringContaining("Try again in a minute") });
+    // The relay itself knows the exact time, and its own words are kept.
+    expect(await send(new Response('{"type":"failed","code":"busy","message":"Try again in 7 seconds."}\n', { status: 429, headers: { "content-type": "application/x-ndjson; charset=utf-8" } }))).toMatchObject({ kind: "busy", message: "Try again in 7 seconds." });
+  });
+
   test("a relay that breaks off is explained", async () => {
     vi.stubGlobal("navigator", { onLine: true });
     vi.stubGlobal("fetch", async () => new Response('{"type":"stage","stage":"find","ms":1}\n'));

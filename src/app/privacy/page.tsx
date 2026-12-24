@@ -25,7 +25,7 @@ export default function Privacy() {
       <h2>No tracking</h2>
       <p>There are no cookies, no accounts, no ads and no statistics about visitors.</p>
       <h2>What the hosting company sees</h2>
-      <p>This site runs on Vercel, which keeps technical logs for a short time. They can hold your IP address and the page you asked for, as with every website. Our own code keeps your IP address in memory for a minute, only to stop somebody from making hundreds of calls.</p>
+      <p>This site runs on Vercel, which keeps technical logs for a short time. They can hold your IP address and the page you asked for, as with every website. Our own code keeps your IP address in memory for a minute, and the firewall of Vercel counts calls to the relay by IP address. Both are only there to stop somebody from making hundreds of calls.</p>
       <h2>Questions</h2>
       <p>
         Write to{" "}
