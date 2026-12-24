@@ -1,0 +1,147 @@
+.board {
+  background: var(--board);
+  color: var(--on-board);
+}
+.board-plates {
+  --cord: 1;
+  position: relative;
+  display: grid;
+  height: clamp(276px, calc(44svh - 64px), 356px);
+  grid-template: "stage directory flaps" 1fr / minmax(0, calc(40% - 14px)) minmax(196px, 262px) 1fr;
+  column-gap: 28px;
+}
+/* The headline stands in the top row, between the name and the buttons. */
+.board-title {
+  position: absolute;
+  top: -64px;
+  left: 236px;
+  display: flex;
+  align-items: center;
+  height: 64px;
+  font-size: clamp(1.125rem, 1.75vw, 1.5625rem);
+  font-weight: 700;
+  letter-spacing: -0.012em;
+  white-space: nowrap;
+}
+
+/* The seam between your side and the other side, with its four screws. */
+.stage {
+  grid-area: stage;
+  position: relative;
+}
+.stage::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: -14px;
+  bottom: 0;
+  width: 2px;
+  background: var(--board-dark);
+  box-shadow: 1px 0 0 var(--board-light);
+}
+.stage-label {
+  position: absolute;
+  font-size: 0.875rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.stage-label b {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+.gland,
+.peg {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--plate);
+}
+.gland {
+  top: 6px;
+  left: 10px;
+  width: 40px;
+  height: 40px;
+  border: 7px solid var(--plate);
+  outline: 2px solid var(--board-light);
+  background: var(--signal-side);
+}
+.stage-you {
+  top: 10px;
+  left: 66px;
+}
+.peg {
+  top: 14px;
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  border: 5px solid var(--plate);
+  background: var(--socket);
+}
+/* Far enough from the peg that the cord, on its way down, does not cover the words. */
+.stage-relay {
+  top: 10px;
+  left: calc(50% + 62px);
+}
+
+@media (max-width: 1180px) and (min-width: 900px) {
+  .board-title {
+    left: 216px;
+  }
+  .board-plates {
+    grid-template-columns: minmax(0, calc(40% - 14px)) minmax(140px, 176px) 1fr;
+  }
+}
+
+/* Phones and small tablets: the answer first, then the sentence, then the cord next to its lines. */
+@media (max-width: 899px) {
+  .board-plates {
+    --cord: 0.68;
+    height: auto;
+    grid-template: "flaps flaps" auto "title title" auto "how how" auto "stage list" auto / minmax(120px, 38%) minmax(0, 1fr);
+    column-gap: 0;
+  }
+  .board-title {
+    position: static;
+    grid-area: title;
+    height: auto;
+    padding-block: 12px 14px;
+    font-size: 1.375rem;
+    line-height: 1.15;
+    text-wrap: balance;
+    white-space: normal;
+  }
+  .stage::after {
+    display: none;
+  }
+  .gland {
+    top: 0;
+    left: 6px;
+    width: 30px;
+    height: 30px;
+    border-width: 5px;
+  }
+  .stage-you {
+    top: 4px;
+    left: 44px;
+  }
+  /* The cord would have to fold back here. Two words say the same: the call goes through the relay. */
+  .peg {
+    display: none;
+  }
+  .stage-label {
+    font-size: 0;
+  }
+  .stage-label b {
+    font-size: 0.75rem;
+  }
+  .stage-relay {
+    top: 4px;
+    left: 80px;
+  }
+  .stage-relay b::before {
+    content: "+ ";
+  }
+  .board-plates:not([data-route="relay"]) .stage-relay {
+    display: none;
+  }
+}

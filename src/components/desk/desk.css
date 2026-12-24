@@ -1,0 +1,253 @@
+.tool {
+  background: var(--desk);
+  color: var(--text);
+}
+.tool-sides {
+  align-items: start;
+  padding-block: 20px 72px;
+}
+.desk {
+  min-width: 0;
+}
+.lesson-line {
+  margin-bottom: 14px;
+  font-size: 0.9375rem;
+}
+.lesson-open {
+  min-height: 32px;
+  font-weight: 700;
+}
+.tabs-panel {
+  padding-top: 16px;
+}
+.stack {
+  display: grid;
+  gap: 14px;
+}
+.stack > .button {
+  justify-self: start;
+}
+.hint {
+  max-width: 60ch;
+}
+.rows + .hint {
+  margin-top: 12px;
+}
+.hint + .hint {
+  margin-top: 8px;
+}
+.stack > .hint + .hint {
+  margin-top: 0;
+}
+.hint-strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.rows {
+  display: grid;
+  gap: 6px;
+}
+.row {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 4fr) minmax(0, 6fr) 32px;
+  align-items: center;
+  gap: 6px;
+}
+.row[data-off] .input {
+  color: var(--soft);
+  text-decoration: line-through;
+}
+.row-remove {
+  display: grid;
+  height: 38px;
+  place-items: center;
+  color: var(--soft);
+}
+.row-remove:hover {
+  color: var(--text);
+}
+.form-value {
+  display: flex;
+  gap: 6px;
+}
+.file {
+  display: flex;
+  overflow: hidden;
+  align-items: center;
+  cursor: pointer;
+}
+.file > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.file:has(:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.field {
+  display: grid;
+  gap: 4px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.field-box {
+  display: flex;
+  gap: 6px;
+}
+.pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 12px;
+}
+.choice-legend {
+  margin-bottom: 4px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.json-foot {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.json-foot > .button {
+  flex: none;
+}
+.button:disabled {
+  border-color: var(--desk-line);
+  background: none;
+  color: var(--soft);
+  cursor: default;
+}
+
+.code-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.code-box {
+  --listing-ground: var(--field);
+  --listing-height: 340px;
+  background: var(--field);
+  border: 1.5px solid var(--control);
+}
+
+.route {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1.5px solid var(--desk-line);
+}
+.route .text-link {
+  min-height: 32px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+/* A slip of paper that lies on the desk. */
+/* Leaves room for the message, which appears a moment after the page has moved here. */
+.notice-place {
+  scroll-margin-block: 72px 180px;
+}
+.notice,
+.lesson {
+  margin-bottom: 16px;
+  padding: 12px 16px 14px;
+  background: var(--paper);
+  border: 1.5px solid var(--control);
+  font-size: 0.9375rem;
+}
+.notice[data-tone="problem"] {
+  border-width: 3px;
+  border-color: var(--text);
+  font-weight: 600;
+}
+.notice ul {
+  margin-top: 6px;
+  padding-left: 18px;
+  font-weight: 400;
+  list-style: square;
+}
+.lesson-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+.lesson-head h3 {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+.lesson-head .lesson-open {
+  flex: none;
+  font-weight: 600;
+}
+.steps {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+.step {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  gap: 10px;
+}
+.step[data-state="now"] {
+  font-weight: 700;
+}
+.step[data-state="later"] {
+  color: var(--soft);
+}
+.step-mark {
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+.step[data-state="now"] .step-mark {
+  border-width: 5px;
+}
+.step[data-state="done"] .step-mark {
+  background: currentColor;
+  mask: none;
+  clip-path: polygon(0 52%, 16% 36%, 40% 60%, 84% 12%, 100% 28%, 40% 90%);
+}
+.lesson-hint {
+  margin-top: 12px;
+  padding: 8px 12px;
+  background: var(--desk-deep);
+}
+.lesson-done {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1.5px solid var(--desk-line);
+}
+
+@media (max-width: 899px) {
+  .tool-sides {
+    padding-block: 16px 40px;
+    row-gap: 28px;
+  }
+  .tab {
+    flex: 1;
+    justify-content: center;
+    padding-inline: 4px;
+    font-size: 0.9375rem;
+  }
+  .row {
+    grid-template-columns: 24px minmax(0, 4fr) minmax(0, 6fr) 28px;
+  }
+  .row-remove {
+    height: 44px;
+  }
+}

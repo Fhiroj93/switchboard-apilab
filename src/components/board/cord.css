@@ -1,0 +1,92 @@
+.cord {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  visibility: hidden;
+}
+.board-plates[data-ready] .cord {
+  visibility: visible;
+}
+.cord path {
+  fill: none;
+}
+.cord [data-cord],
+.cord-pulse {
+  stroke-linecap: butt;
+  stroke-linejoin: round;
+  stroke-width: calc(var(--cord) * 14px);
+}
+.cord-shade {
+  stroke: var(--shade);
+  transform: translate(calc(var(--cord) * 6px), calc(var(--cord) * 10px));
+}
+.cord-edge {
+  stroke: var(--signal-side);
+}
+.cord .cord-body {
+  stroke: var(--signal);
+  stroke-width: calc(var(--cord) * 11px);
+}
+.cord .cord-ribs {
+  stroke: var(--signal-rib);
+  stroke-dasharray: 1.5 4.5;
+  stroke-width: calc(var(--cord) * 11px);
+}
+.cord .cord-shine {
+  stroke: #ffa594;
+  stroke-width: calc(var(--cord) * 2px);
+  transform: translate(calc(var(--cord) * -1px), calc(var(--cord) * -3px));
+}
+.cord .cord-pulse {
+  stroke: #f3faf9;
+  stroke-width: calc(var(--cord) * 7px);
+}
+.plug-shade {
+  fill: var(--shade);
+}
+.cord .plug-tip {
+  fill: #ddf0ed;
+  stroke: #0a2023;
+  stroke-width: 1.5;
+}
+.plug-ring,
+.plug-groove {
+  stroke: #0a2023;
+  stroke-width: 2.5;
+}
+.plug-groove {
+  stroke: #061416;
+  stroke-width: 1.5;
+}
+.plug-relief {
+  fill: #c23c24;
+}
+.plug-barrel {
+  fill: #133138;
+  stroke: #061416;
+  stroke-width: 1.5;
+}
+.plug-light {
+  fill: #2f5b5c;
+}
+.plug-band {
+  fill: #5ccbc2;
+}
+.plug-collar {
+  fill: #8ecac4;
+  stroke: #0a2023;
+  stroke-width: 1.5;
+}
+.plug-grip {
+  fill: transparent;
+  cursor: grab;
+  pointer-events: all;
+  touch-action: none;
+}
+[data-held] .plug-grip {
+  cursor: grabbing;
+}

@@ -1,0 +1,47 @@
+{
+  "name": "switchboard-apilab",
+  "version": "1.0.0",
+  "description": "A free API playground in your browser. Send requests, see what really happens and learn HTTP in six short lessons.",
+  "license": "MIT",
+  "private": true,
+  "author": "Fhiroj Shaik (https://github.com/Fhiroj93)",
+  "homepage": "https://switchboard-apilab.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Fhiroj93/switchboard-apilab.git"
+  },
+  "bugs": "https://github.com/Fhiroj93/switchboard-apilab/issues",
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@12.29.0",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "@playwright/test": "1.66.1",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "axios": "^1.23.0",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.3",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5",
+    "vitest": "^5"
+  }
+}

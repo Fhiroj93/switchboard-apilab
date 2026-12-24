@@ -1,0 +1,61 @@
+.simple {
+  background: var(--desk);
+  color: var(--text);
+}
+.simple-board {
+  background: var(--board);
+  color: var(--on-board);
+}
+.simple-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px 40px;
+  padding-block: 28px 44px;
+}
+.simple-top h1 {
+  max-width: 18ch;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+.simple-sign {
+  display: flex;
+  gap: 6px;
+  color: var(--on-tile);
+  font-size: clamp(3.5rem, 7vw, 6rem);
+  line-height: 1;
+}
+.simple-sign > span {
+  display: grid;
+  width: 1.18em;
+  height: 1.5em;
+  place-items: center;
+  padding-bottom: 0.13em;
+  background: linear-gradient(var(--tile-top) calc(50% - 1px), var(--board) calc(50% - 1px) calc(50% + 1px), var(--tile) calc(50% + 1px));
+}
+.simple-text {
+  padding-block: 40px 80px;
+}
+.simple-text > * {
+  max-width: 66ch;
+}
+.simple-text h2 {
+  margin-top: 32px;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.simple-text h2:first-child {
+  margin-top: 0;
+}
+.simple-text h2 + p {
+  margin-top: 6px;
+}
+.simple-text p + p {
+  margin-top: 12px;
+}
+.simple-text .button {
+  margin-top: 20px;
+  min-height: 48px;
+}

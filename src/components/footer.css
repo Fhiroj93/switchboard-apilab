@@ -1,0 +1,89 @@
+.foot {
+  background: var(--foot);
+  color: var(--on-foot);
+}
+.foot-sides {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 40px clamp(32px, 6vw, 96px);
+  padding-block: 56px 48px;
+}
+.foot-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.foot-lines {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 4px 24px;
+  margin-top: 14px;
+}
+.foot-line {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 14px;
+  font-weight: 600;
+}
+.foot-line:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+.foot-socket {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  border: 5px solid #ddf0ed;
+  border-radius: 50%;
+  background: #0a2023;
+  box-shadow: 0 0 0 2px #0a2023;
+}
+[data-theme="dark"] .foot-socket {
+  border-color: #5ccbc2;
+  box-shadow: 0 0 0 2px #1c474b;
+}
+/* The end of a cord that comes in from the left. */
+.foot-plug {
+  position: absolute;
+  top: 1px;
+  right: 7px;
+  width: 34px;
+  height: 12px;
+  background: linear-gradient(90deg, var(--signal) 0 16px, #133138 16px);
+  opacity: 0;
+  transform: translateX(-14px);
+  transition: transform 140ms steps(4, end), opacity 1ms;
+}
+.foot-line:hover .foot-plug,
+.foot-line:focus-visible .foot-plug {
+  opacity: 1;
+  transform: none;
+}
+.foot-words {
+  max-width: 34rem;
+}
+.foot-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  margin-top: 10px;
+}
+.foot-more a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.foot-more a:hover {
+  text-decoration-thickness: 3px;
+}
+@media (max-width: 899px) {
+  .foot-sides {
+    grid-template-columns: 1fr;
+    padding-block: 40px;
+  }
+}

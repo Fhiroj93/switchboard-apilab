@@ -1,0 +1,106 @@
+.flaps {
+  grid-area: flaps;
+  display: grid;
+  align-content: center;
+  justify-self: end;
+  gap: 10px;
+  padding-bottom: 14px;
+  --big: clamp(96px, min(11.6vw, 21svh), 176px);
+}
+.flaps-big {
+  display: grid;
+  grid-template-columns: repeat(3, var(--big));
+  gap: 8px;
+}
+.flap {
+  position: relative;
+  height: calc(var(--big) * 1.26);
+  perspective: 700px;
+  color: var(--on-tile);
+  font-size: calc(var(--big) * 0.86);
+  line-height: calc(var(--big) * 1.26);
+}
+.flap-half {
+  position: absolute;
+  inset-inline: 0;
+  height: calc(50% - 1px);
+  /* A new letter then never makes the browser look at the rest of the page. */
+  contain: strict;
+  text-align: center;
+  white-space: pre;
+}
+.flap-top {
+  top: 0;
+  background: var(--tile-top);
+  transform-origin: bottom;
+}
+.flap-bottom {
+  bottom: 0;
+  background: var(--tile);
+  transform-origin: top;
+}
+/* Michroma sits a little low in its line. This puts the middle of the letters on the split. */
+.flap-half > span {
+  position: absolute;
+  inset-inline: 0;
+  top: -0.066em;
+}
+.flap-bottom > span {
+  top: auto;
+  bottom: 0.066em;
+}
+/* At rest a leaf stands edge-on, so nobody sees it. */
+.flap-leaf {
+  transform: rotateX(90deg);
+  will-change: transform;
+}
+/* The axle on both sides. */
+.flap::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: calc(50% - 9px);
+  left: 0;
+  width: 100%;
+  height: 18px;
+  background: linear-gradient(90deg, var(--board) 4px, transparent 4px calc(100% - 4px), var(--board) calc(100% - 4px));
+}
+.flaps-small {
+  display: grid;
+  grid-template-columns: repeat(22, 1fr);
+  gap: 2px;
+}
+.flap-small {
+  display: grid;
+  height: clamp(24px, calc(var(--big) * 0.19), 32px);
+  contain: strict;
+  color: var(--on-tile);
+  font-size: clamp(0.625rem, calc(var(--big) * 0.083), 0.875rem);
+}
+.flap-small > span {
+  display: grid;
+  place-items: center;
+  padding-bottom: 0.12em;
+  background: linear-gradient(var(--tile-top) calc(50% - 0.5px), var(--board) calc(50% - 0.5px) calc(50% + 0.5px), var(--tile) calc(50% + 0.5px));
+  white-space: pre;
+}
+
+@media (max-width: 899px) {
+  .flaps {
+    justify-self: stretch;
+    padding: 4px 0 0;
+    gap: 6px;
+    --big: min(calc((100vw - 44px) / 3), 200px);
+  }
+  .flaps-big {
+    gap: 6px;
+  }
+  .flap {
+    height: calc(var(--big) * 1.06);
+    line-height: calc(var(--big) * 1.06);
+  }
+  .flap-small {
+    height: 24px;
+    font-size: min(2.6vw, 0.875rem);
+  }
+}
